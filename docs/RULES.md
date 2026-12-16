@@ -21,6 +21,7 @@
 | 4 | 문서가 코드 전환을 따라오고, 실수 기록이 멈추지 않는다(경고) | keel #108·#110 | `scripts/harness/check-drift.sh` | `scripts/harness/tests/check-drift.test.sh` | 문서를 고친 뒤 새 폴더, 규칙표 뒤 fix 커밋 10개 초과, 같은 범위 fix 3번을 알림. 관계없는 폴더는 `scripts/harness/drift.ignore`. review-all 이 리뷰 시작 때 돌림 |
 | 5 | `src/scene/` 는 `ui/`·`main.ts`·`widget.ts` 를 가져오지 않는다 | 설계서 S2 | `test/structure.test.ts` | `test/structure.test.ts` | 장면과 패널은 `src/main.ts` 가 잇는다 |
 | 6 | `@tauri-apps/*` 는 `src/widget.ts`·`src/ui/desktop-settings.ts` 에서만 가져온다 | 설계서 S3 | `test/structure.test.ts` | `test/structure.test.ts` | 웹 버전이 Tauri 없이 돈다 |
+| 7 | CI 자리가 하네스 검사·시험을 다 부른다 | keel #121 | `scripts/harness/check-ci.sh` | `scripts/harness/tests/check-ci.test.sh` | CI 자리는 `.github/workflows/ci.yml`. 검사를 더하거나 CI 를 옮기면 같은 PR 에서 고친다 |
 
 ## keel 과 다른 점
 
