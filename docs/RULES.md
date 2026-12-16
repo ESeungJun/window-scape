@@ -15,7 +15,7 @@
 
 | 번호 | 규칙 | 출처 | 장치 | 시험 | 메모 |
 |---|---|---|---|---|---|
-| 1 | `src/data/` 는 `scene/`·`ui/`·`main.ts`·`widget.ts` 를 가져오지 않는다 | 설계서 S1 | `test/structure.test.ts` | `test/structure.test.ts` | 시험 파일이 곧 장치(import 를 읽어 검사). `npm test` 로 CI 에서 돈다 |
+| 1 | `src/data/` 는 `scene/`·`ui/`·`main.ts`·`widget.ts` 를 가져오지 않는다 | 설계서 S1 | `test/structure.test.ts` | `test/structure.test.ts` | 시험 파일이 곧 장치(import 를 읽어 검사). `npm test` 로 CI 에서 돈다. 확장자(`.js`)·폴더(`'../ui'`)·백틱 동적 import 로 비켜 가는 꼴도 시험 데이터로 막는다(#11) |
 | 2 | 색은 디자인 토큰으로만 쓴다(하드코딩 금지) | design-system 4절 | `scripts/harness/check-tokens.sh` | `scripts/harness/tests/check-tokens.test.sh` | 2026-12-16 기준선: 파일 15개 129곳(`src/style.css`, `src/util.ts`, `src/scene/*` 의 Three.js 재질·하늘 색), 이슈 #9. 토큰 원본·기준선은 `scripts/harness/tokens.allow`(기존 위반은 `check-tokens.sh --baseline` 으로 옮김). 화면이 없는 저장소는 이 줄, CI 단계, `check-tokens.sh`·`tokens.allow`·`tests/check-tokens.test.sh` 를 지운다 |
 | 3 | 기능 지도의 코드·확인 스크립트·시나리오가 실제로 있다 | qa-check | `scripts/harness/check-map.sh` | `scripts/harness/tests/check-map.test.sh` | 지도는 `docs/기능지도.md`, 확인 스크립트는 `scripts/verify/` |
 | 4 | 문서가 코드 전환을 따라오고, 실수 기록이 멈추지 않는다(경고) | keel #108·#110 | `scripts/harness/check-drift.sh` | `scripts/harness/tests/check-drift.test.sh` | 문서를 고친 뒤 새 폴더, 규칙표 뒤 fix 커밋 10개 초과, 같은 범위 fix 3번을 알림. 관계없는 폴더는 `scripts/harness/drift.ignore`. review-all 이 리뷰 시작 때 돌림 |
