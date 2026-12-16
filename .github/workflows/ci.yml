@@ -1,0 +1,38 @@
+# 구현 하네스 CI(code-harness 가 깔았음): 이 저장소의 검사 · 규칙표 · 토큰 · 기능 지도
+# PR 코드가 scripts/harness/ 를 돌린다. pull_request_target 으로 바꾸거나 secrets 를 쓰는 단계를 더하지 않는다(PR 이 비밀값을 읽게 된다).
+# 외부 action 은 태그 대신 커밋으로 고정한다.
+name: ci
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      # [이 저장소의 검사] 프런트(TypeScript)만. Rust/Tauri 빌드는 무거워 release.yml(태그)에만 둔다(docs/RULES.md "keel 과 다른 점").
+      # 린터는 아직 없다(타입 검사가 대신함, docs/도구.md).
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 타입 검사
+        run: npx tsc --noEmit
+      - name: 테스트(구조 규칙 S1~S3 포함)
+        run: npm test
+      - run: bash scripts/harness/check-rules.sh
+      - run: bash scripts/harness/check-tokens.sh
+      - run: bash scripts/harness/check-map.sh
+      # 경고만(실패시키지 않음): 문서가 전환을 따라오는지·실수 기록이 멈췄는지(keel #108·#110). 전체 이력이 필요하다
+      - run: git fetch --unshallow --quiet || true; bash scripts/harness/check-drift.sh
+      - run: for t in scripts/harness/tests/*.test.sh; do bash "$t" || exit 1; done
