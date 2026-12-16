@@ -25,6 +25,10 @@ check "--strict 면 경고가 있을 때 실패" '! run --strict >/dev/null'
 echo "apps/desktop-tauri" > "$work/scripts/harness/drift.ignore"
 check "drift.ignore 에 적으면 그 폴더는 알리지 않음" '! run | grep -q "desktop-tauri"'
 rm "$work/scripts/harness/drift.ignore"
+# 점(.)으로 시작하는 설정 폴더(.claude 등)는 새 폴더로 세지 않음(keel #122, 거의 모든 저장소에서 오탐)
+mkdir -p "$work/.claude" "$work/apps/.cache"; echo x > "$work/.claude/deploy.txt"; echo x > "$work/apps/.cache/a"; c "chore: 설정"
+out=$(run)
+check "점으로 시작하는 폴더는 알리지 않음" '! printf "%s" "$out" | grep -Eq "\.claude|\.cache"'
 echo b >> "$work/docs/구현도.md"; c "docs: 구현도에 tauri"
 check "문서를 고치면 그 뒤로만 본다" '! run | grep -q "구현도.md"'
 
